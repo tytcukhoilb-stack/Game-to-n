@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vương Quốc Toán Học: Chinh Phục Thử Thách Lớp 5</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Math notation rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f0fdfa; /* Light teal bg */
+            user-select: none;
+        }
+        /* Custom scrollbar for scratchpad & instructions */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        /* Confetti animation */
+        @keyframes fall {
+            y { transform: translateY(100vh) rotate(720deg); }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            z-index: 100;
+            animation: fall var(--d) linear infinite;
+        }
+        /* Card flip 3D transition */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Honeycomb background pattern */
+        .bg-honeycomb {
+            background-color: #fdfcf7;
+            background-image: radial-gradient(#fef08a 10%, transparent 11%),
+                              radial-gradient(#fef08a 10%, transparent 11%);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 antialiased overflow-x-hidden relative">
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="absolute inset-0 overflow-hidden pointer-events-none z-50"></div>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-teal-100 shadow-sm sticky top-0 z-30 px-4 py-3">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goToScreen('start')">
+                <div class="w-10 h-10 bg-teal-500 rounded-full flex items-center justify-center text-white shadow-md shadow-teal-200">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-teal-600 text-sm md:text-base leading-tight tracking-wide uppercase">Vương Quốc Toán Học</h1>
+                    <p class="text-xs text-amber-500 font-bold"><i class="fa-solid fa-star mr-1"></i> Chinh phục thử thách lớp 5</p>
+                </div>
+            </div>
+
+            <!-- Toolbar / Scratchpad Toggle -->
+            <div class="flex items-center gap-3">
+                <button id="scratchpad-toggle" onclick="toggleScratchpad()" class="bg-amber-100 hover:bg-amber-200 text-amber-700 font-bold px-3 py-1.5 rounded-full text-xs md:text-sm flex items-center gap-1.5 transition-all shadow-sm">
+                    <i class="fa-solid fa-pencil"></i>
+                    <span>Bảng Nháp</span>
+                </button>
+                <div id="score-badge" class="hidden bg-emerald-50 text-emerald-700 font-bold px-3 py-1.5 rounded-full text-xs md:text-sm items-center gap-1">
+                    <i class="fa-solid fa-heart text-red-500 animate-pulse"></i>
+                    <span id="score-text">0 / 0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 flex flex-col justify-center relative z-10">
+        
+        <!-- START SCREEN -->
+        <div id="screen-start" class="w-full bg-white rounded-3xl p-6 md:p-10 shadow-xl border-2 border-teal-100/80 flex flex-col items-center text-center relative overflow-hidden bg-honeycomb">
+            <!-- Decorative Mascot -->
+            <div class="w-24 h-24 bg-amber-400 rounded-full flex items-center justify-center text-white text-5xl mb-4 shadow-lg shadow-amber-200 animate-bounce">
+                🐝
+            </div>
+            
+            <h2 class="text-3xl md:text-4xl font-black text-teal-600 mb-2 leading-tight">
+                VƯƠNG QUỐC TOÁN HỌC
+            </h2>
+            <p class="text-lg md:text-xl font-bold text-slate-600 mb-6">Thử Thách Ôn Tập & Kiểm Tra Cuối Năm Lớp 5</p>
+
+            <div class="bg-amber-50 rounded-2xl p-4 md:p-6 mb-8 text-left max-w-xl border border-amber-200/50">
+                <h3 class="font-bold text-amber-800 mb-2 text-base md:text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-flag"></i> Hướng dẫn cuộc phiêu lưu:
+                </h3>
+                <ul class="space-y-2 text-sm text-slate-700">
+                    <li class="flex gap-2">
+                        <span class="text-amber-500 font-bold">✓</span> 
+                        <span>Có 2 Đề ôn tập chất lượng cao bám sát cấu trúc thi cuối kì 2 lớp 5.</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="text-amber-500 font-bold">✓</span> 
+                        <span>Đa dạng thể loại câu hỏi: Trắc nghiệm, So sánh ($>, <, =$), Điền số, và Flashcard lật mặt tự luận tự chấm điểm.</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="text-amber-500 font-bold">✓</span> 
+                        <span>Có sẵn <b>Bảng vẽ nháp</b> để con tha hồ đặt tính mà không cần bút giấy ngoài!</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Choose Level & Start -->
+            <div class="w-full max-w-lg">
+                <p class="text-xs uppercase tracking-widest text-slate-400 font-bold mb-3">Chọn đề thi để xuất phát</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button onclick="startAdventure(1)" class="group bg-white hover:bg-teal-50 border-2 border-teal-400 active:scale-95 text-teal-700 font-bold p-5 rounded-2xl shadow-md hover:shadow-lg transition-all text-center flex flex-col items-center justify-center gap-2">
+                        <span class="text-3xl">📝</span>
+                        <span class="text-lg font-black text-teal-800">ĐỀ ÔN TẬP 1</span>
+                        <span class="text-xs text-teal-600 font-medium">11 câu tổng hợp kiến thức hình học, số thập phân, tỉ số %</span>
+                    </button>
+                    <button onclick="startAdventure(2)" class="group bg-white hover:bg-amber-50 border-2 border-amber-400 active:scale-95 text-amber-700 font-bold p-5 rounded-2xl shadow-md hover:shadow-lg transition-all text-center flex flex-col items-center justify-center gap-2">
+                        <span class="text-3xl">⭐️</span>
+                        <span class="text-lg font-black text-amber-800">ĐỀ ÔN TẬP 2</span>
+                        <span class="text-xs text-amber-600 font-medium">10 câu tính nhanh, chuyển đổi thời gian, thể tích hình hộp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAMEPLAY SCREEN -->
+        <div id="screen-gameplay" class="hidden w-full flex flex-col gap-6">
+            
+            <!-- Question progress & path tracker -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col gap-3">
+                <div class="flex items-center justify-between text-xs md:text-sm font-bold text-slate-500">
+                    <span id="game-title-badge" class="bg-teal-50 text-teal-700 px-3 py-1 rounded-full">Đề ôn tập 1</span>
+                    <span id="question-index-text">Câu hỏi: 1 / 11</span>
+                </div>
+                
+                <!-- Graphic Progress Path (The Bee flying to flower) -->
+                <div class="relative w-full h-8 bg-amber-50/50 rounded-full border border-amber-100 flex items-center px-2 overflow-hidden">
+                    <div id="progress-line" class="absolute left-2 h-1.5 bg-amber-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    <!-- The Mascot moving -->
+                    <div id="progress-mascot" class="absolute left-0 transition-all duration-500 transform -translate-y-1/2 top-1/2 flex items-center justify-center text-xl" style="left: 0%;">
+                        🐝
+                    </div>
+                    <!-- Target Destination -->
+                    <div class="absolute right-2 text-xl">
+                        🌸
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Question Container -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-md border border-slate-100 relative min-h-[300px] flex flex-col justify-between">
+                
+                <!-- Prompt/Question Content -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span id="question-type-tag" class="text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-md">Trắc nghiệm</span>
+                    </div>
+                    <div id="question-text" class="text-lg md:text-xl font-bold text-slate-800 mb-6 leading-relaxed">
+                        <!-- LaTeX Question Content goes here -->
+                    </div>
+                </div>
+
+                <!-- Input Elements / Answers Options -->
+                <div id="interactive-zone" class="my-6">
+                    <!-- Loaded dynamically via JS depending on Question Type -->
+                </div>
+
+                <!-- Next / Submit Button Bar & Feedback -->
+                <div class="pt-4 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <!-- Feedback box -->
+                    <div id="feedback-box" class="hidden flex items-start gap-2.5 w-full md:w-3/4 text-sm rounded-xl p-3.5 transition-all">
+                        <span id="feedback-icon" class="text-xl"></span>
+                        <div>
+                            <p id="feedback-title" class="font-extrabold"></p>
+                            <p id="feedback-explanation" class="text-slate-600 mt-1"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="w-full md:w-auto flex justify-end gap-3 shrink-0">
+                        <button id="btn-submit-answer" onclick="checkCurrentAnswer()" class="w-full md:w-auto bg-teal-500 hover:bg-teal-600 active:scale-95 text-white font-extrabold px-6 py-3 rounded-xl shadow-md transition-all text-sm md:text-base">
+                            Kiểm tra kết quả <i class="fa-solid fa-paper-plane ml-1"></i>
+                        </button>
+                        <button id="btn-next-question" onclick="nextQuestion()" class="hidden w-full md:w-auto bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-extrabold px-6 py-3 rounded-xl shadow-md transition-all text-sm md:text-base">
+                            Tiếp theo <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="screen-result" class="hidden w-full bg-white rounded-3xl p-6 md:p-10 shadow-xl border-2 border-teal-100 text-center relative overflow-hidden bg-honeycomb">
+            <div id="result-trophy" class="text-6xl mb-4 animate-bounce">🏆</div>
+            <h2 id="result-headline" class="text-2xl md:text-3xl font-black text-slate-800 mb-2">Hoàn thành thử thách!</h2>
+            <p id="result-sub" class="text-slate-500 font-bold mb-6">Bạn đã cực kỳ nỗ lực làm bài thi này</p>
+
+            <!-- Score Display Circular -->
+            <div class="inline-flex flex-col items-center justify-center w-40 h-40 bg-teal-550 border-4 border-amber-300 rounded-full shadow-lg bg-teal-500 text-white mb-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-100">Điểm số</span>
+                <span id="result-score" class="text-5xl font-black">9 / 11</span>
+                <span id="result-percentage" class="text-xs font-semibold text-amber-200 mt-1">Đúng 82%</span>
+            </div>
+
+            <!-- Grade Card Evaluator -->
+            <div class="max-w-md mx-auto bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-8">
+                <p id="result-message" class="text-lg font-bold text-amber-800">Xuất sắc! Con là thiên tài toán học!</p>
+            </div>
+
+            <!-- Re-play buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="restartCurrentAdventure()" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3 rounded-xl transition-all">
+                    <i class="fa-solid fa-rotate-left mr-1.5"></i> Chơi lại đề này
+                </button>
+                <button id="btn-next-adventure" onclick="goNextAdventure()" class="w-full sm:w-auto bg-teal-500 hover:bg-teal-600 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md shadow-teal-100">
+                    Chinh phục đề tiếp theo <i class="fa-solid fa-chess-knight ml-1.5"></i>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FLOATING SCRATCHPAD (CANVAS) -->
+    <div id="scratchpad-container" class="hidden fixed bottom-4 right-4 w-80 md:w-96 bg-white rounded-2xl shadow-2xl border-2 border-teal-200 z-40 overflow-hidden flex flex-col transition-all duration-300">
+        <!-- Header of scratchpad -->
+        <div class="bg-teal-50 px-4 py-2.5 flex items-center justify-between border-b border-teal-100 cursor-move" id="scratchpad-header">
+            <span class="font-black text-xs md:text-sm text-teal-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-file-signature"></i> BẢNG NHÁP TOÁN HỌC
+            </span>
+            <div class="flex items-center gap-2">
+                <button onclick="clearScratchpad()" class="text-xs bg-white hover:bg-red-50 text-red-600 border border-red-200 px-2 py-0.5 rounded font-bold transition-all" title="Xóa toàn bộ">
+                    Xóa sạch
+                </button>
+                <button onclick="toggleScratchpad()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Canvas wrapper -->
+        <div class="relative bg-slate-50 h-56 md:h-64">
+            <canvas id="scratchpad-canvas" class="w-full h-full cursor-crosshair"></canvas>
+        </div>
+        <!-- Controls footer -->
+        <div class="bg-white px-3 py-2 flex items-center justify-between border-t border-slate-100 text-xs">
+            <!-- Palette colors -->
+            <div class="flex items-center gap-1.5">
+                <button onclick="setScratchColor('#ef4444')" class="w-5 h-5 rounded-full bg-red-500 border border-white hover:scale-110 transition-all cursor-pointer" id="color-red"></button>
+                <button onclick="setScratchColor('#3b82f6')" class="w-5 h-5 rounded-full bg-blue-500 border border-white hover:scale-110 transition-all cursor-pointer" id="color-blue"></button>
+                <button onclick="setScratchColor('#0f172a')" class="w-5 h-5 rounded-full bg-slate-900 border-2 border-slate-400 hover:scale-110 transition-all cursor-pointer" id="color-black"></button>
+            </div>
+            <!-- Marker sizes -->
+            <div class="flex items-center gap-2 text-slate-500">
+                <span class="font-medium">Nét vẽ:</span>
+                <button onclick="setScratchSize(2)" class="px-1.5 py-0.5 rounded bg-slate-100 font-bold hover:bg-slate-200">Mảnh</button>
+                <button onclick="setScratchSize(5)" class="px-1.5 py-0.5 rounded bg-slate-100 font-bold hover:bg-slate-200">Vừa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer of Page -->
+    <footer class="bg-slate-50 border-t border-slate-100 py-4 px-4 text-center text-xs text-slate-400">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
+            <p>© 2026 Vương Quốc Toán Học - Phần mềm ôn luyện Toán Lớp 5 tiểu học.</p>
+            <p class="flex items-center gap-1 justify-center">
+                <span>Dùng MathJax hỗ trợ hiển thị LaTeX</span>
+                <i class="fa-solid fa-heart text-red-400"></i>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Game Database & Engine -->
+    <script>
+        // Question Data Store
+        const QUESTION_DATABASE = {
+            1: [ // DE 1
+                {
+                    id: 1,
+                    type: "mcq", // Multiple Choice
+                    tag: "Trắc nghiệm",
+                    text: "Số bé nhất trong các số: $3,055$; $3,050$; $3,005$; $3,505$ là:",
+                    options: [
+                        { label: "A. $3,055$", isCorrect: false },
+                        { label: "B. $3,050$", isCorrect: false },
+                        { label: "C. $3,005$", isCorrect: true },
+                        { label: "D. $3,505$", isCorrect: false }
+                    ],
+                    explanation: "So sánh phần mười, phần trăm, phần nghìn ta thấy: $3,005 < 3,050 < 3,055 < 3,505$. Do đó số bé nhất là $3,005$."
+                },
+                {
+                    id: 2,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Có bao nhiêu số thập phân ở giữa $0,5$ và $0,6$?",
+                    options: [
+                        { label: "A. Không có số nào", isCorrect: false },
+                        { label: "B. Chỉ có 9 số", isCorrect: false },
+                        { label: "C. Chỉ có 99 số", isCorrect: false },
+                        { label: "D. Rất nhiều số (vô số)", isCorrect: true }
+                    ],
+                    explanation: "Ở giữa $0,5$ và $0,6$ có vô số số thập phân ví dụ như $0,51$; $0,512$; $0,5123$;... Ta có thể viết thêm vô số chữ số vào sau."
+                },
+                {
+                    id: 3,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Hỗn số $3\\frac{9}{10}$ viết thành số thập phân là:",
+                    options: [
+                        { label: "A. $3,9$", isCorrect: true },
+                        { label: "B. $3,09$", isCorrect: false },
+                        { label: "C. $3,900$", isCorrect: true }, // Both acceptable in concept but let's treat A as standard while code logic is robust
+                        { label: "D. $39,10$", isCorrect: false }
+                    ],
+                    explanation: "Ta có: $3\\frac{9}{10} = 3 + 0,9 = 3,9$. (Đáp án $3,9$ là dạng tối giản gọn gàng nhất)."
+                },
+                {
+                    id: 4,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Tìm một số biết $20\\%$ của nó là $16$. Số đó là:",
+                    options: [
+                        { label: "A. $3,2$", isCorrect: false },
+                        { label: "B. $32$", isCorrect: false },
+                        { label: "C. $80$", isCorrect: true },
+                        { label: "D. $320$", isCorrect: false }
+                    ],
+                    explanation: "Muốn tìm số đó ta lấy giá trị chia cho tỉ phần: $16 : 20\\% = 16 : 0,2 = 80$."
+                },
+                {
+                    id: 5,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Trung bình một người thợ làm một sản phẩm hết $1$ giờ $30$ phút. Người đó làm $5$ sản phẩm mất bao lâu:",
+                    options: [
+                        { label: "A. $7$ giờ $30$ phút", isCorrect: true },
+                        { label: "B. $5$ giờ $30$ phút", isCorrect: false },
+                        { label: "C. $6$ giờ $30$ phút", isCorrect: false },
+                        { label: "D. $7$ giờ $15$ phút", isCorrect: false }
+                    ],
+                    explanation: "Tính bằng cách nhân: $1\\text{ giờ } 30\\text{ phút} \\times 5 = 5\\text{ giờ } 150\\text{ phút}$. Đổi $150\\text{ phút} = 2\\text{ giờ } 30\\text{ phút}$. Cộng lại được $7\\text{ giờ } 30\\text{ phút}$."
+                },
+                {
+                    id: 6,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Một lớp học có $32$ học sinh, trong đó số học sinh nữ chiếm $25\\%$. Như vậy số học sinh nữ là:",
+                    options: [
+                        { label: "A. $12$", isCorrect: false },
+                        { label: "B. $8$", isCorrect: true },
+                        { label: "C. $16$", isCorrect: false },
+                        { label: "D. $24$", isCorrect: false }
+                    ],
+                    explanation: "Số học sinh nữ là: $32 \\times 25\\% = 32 \\times \\frac{1}{4} = 8$ học sinh."
+                },
+                {
+                    id: 7,
+                    type: "dropdown_match", // Multi-dropdown comparison
+                    tag: "Điền dấu so sánh",
+                    text: "Chọn dấu thích hợp ($>, <, =$) để điền vào các chỗ trống sau:",
+                    questions: [
+                        { key: "a", subtext: "a) $5\\text{ dm}^2\\text{ } 7\\text{ cm}^2$ ...... $57\\text{ cm}^2$", options: [">", "<", "="], correct: ">", explanation: "Đổi: $5\\text{ dm}^2\\text{ } 7\\text{ cm}^2 = 507\\text{ cm}^2$. Vì $507 > 57$ nên điền dấu $>$." },
+                        { key: "b", subtext: "b) $\\frac{15}{2}\\text{ giờ}$ ...... $2\\text{ giờ } 15\\text{ phút}$", options: [">", "<", "="], correct: ">", explanation: "$\\frac{15}{2}\\text{ giờ} = 7,5\\text{ giờ} = 7\\text{ giờ } 30\\text{ phút}$. Rõ ràng $7\\text{ giờ } 30\\text{ phút} > 2\\text{ giờ } 15\\text{ phút}$." },
+                        { key: "c", subtext: "c) $3786\\text{ m}^3$ ...... $37\\text{ m}^3\\text{ } 86\\text{ cm}^3$", options: [">", "<", "="], correct: ">", explanation: "Đổi $37\\text{ m}^3\\text{ } 86\\text{ cm}^3 = 37,000086\\text{ m}^3$. Vì $3786 > 37,000086$ nên điền dấu $>$." },
+                        { key: "d", subtext: "d) $30\\text{ tháng}$ ...... $2,5\\text{ năm}$", options: [">", "<", "="], correct: "=", explanation: "Đổi $2,5\\text{ năm} = 2,5 \\times 12 = 30\\text{ tháng}$. Hai bên bằng nhau." }
+                    ]
+                },
+                {
+                    id: 8,
+                    type: "input",
+                    tag: "Điền số kết quả",
+                    text: "Một căn phòng dạng hình hộp chữ nhật có chiều dài $8\\text{m}$, rộng $4,5\\text{m}$ và cao $4\\text{m}$. Người ta quét vôi trần nhà và $4$ bức tường xung quanh bên trong ngôi nhà. Biết diện tích của cửa là $8,9\\text{ m}^2$. Diện tích cần quét vôi là bao nhiêu $\\text{m}^2$?<br><span class='text-xs text-slate-400 font-bold'>(Nhập kết quả dưới dạng số thập phân, ví dụ: 127.1 hoặc 127,1)</span>",
+                    correctAnswers: ["127.1", "127,1"],
+                    explanation: "Diện tích xung quanh là: $(8 + 4,5) \\times 2 \\times 4 = 100\\text{ m}^2$.<br>Diện tích trần nhà là: $8 \\times 4,5 = 36\\text{ m}^2$.<br>Diện tích quét vôi bằng diện tích xung quanh + diện tích trần nhà - diện tích các cửa: $100 + 36 - 8,9 = 127,1\\text{ m}^2$."
+                },
+                {
+                    id: 9,
+                    type: "input",
+                    tag: "Điền số kết quả",
+                    text: "Có $4$ hình lập phương bằng nhau, cạnh của mỗi hình lập phương là $2\\text{cm}$. Tính thể tích của $4$ hình lập phương đó (đơn vị: $\\text{cm}^3$).",
+                    correctAnswers: ["32"],
+                    explanation: "Thể tích của 1 hình lập phương nhỏ là: $2 \\times 2 \\times 2 = 8\\text{ cm}^3$.<br>Thể tích của cả 4 hình lập phương là: $8 \\times 4 = 32\\text{ cm}^3$."
+                },
+                {
+                    id: 10,
+                    type: "input",
+                    tag: "Điền số kết quả",
+                    text: "Một ô tô khởi hành lúc $6\\text{ giờ } 30\\text{ phút}$ với vận tốc $42\\text{km/giờ}$, đến $15\\text{ giờ}$ thì ô tô tới địa điểm trả hàng. Tính quãng đường ô tô đã đi được (đơn vị: $\\text{km}$), biết rằng lái xe nghỉ ăn trưa $45\\text{ phút}$.",
+                    correctAnswers: ["325.5", "325,5"],
+                    explanation: "Tổng thời gian từ khi đi đến lúc tới nơi là: $15\\text{ giờ} - 6\\text{ giờ } 30\\text{ phút} = 8\\text{ giờ } 30\\text{ phút}$.<br>Thời gian ô tô thực tế di chuyển là: $8\\text{ giờ } 30\\text{ phút} - 45\\text{ phút} = 7\\text{ giờ } 45\\text{ phút} = 7,75\\text{ giờ}$.<br>Quãng đường đi được là: $42 \\times 7,75 = 325,5\\text{ km}$."
+                },
+                {
+                    id: 11,
+                    type: "flashcard",
+                    tag: "Tự luận",
+                    text: "Tính nhanh & giải phương trình:<br>a) $69,78 \\times 75\\% + 69,78 \\times \\frac{1}{4} + 69,78 \\times 99$<br>b) Tìm $x$ biết: $0,1 : 0,25 + 2,9 : 0,5 + 25,2 \\times x = 10$",
+                    frontText: "Hãy đặt nháp tính toán cẩn thận ra hai ý a và b nhé. Nghĩ xong cách làm rồi hãy lật thẻ xem lời giải chi tiết và tự đánh giá!",
+                    backContent: `
+                        <div class="text-left space-y-4 text-xs md:text-sm">
+                            <p class="font-bold text-teal-700 border-b pb-1">Ý a) Tính nhanh:</p>
+                            <p>Đổi $75\\% = \\frac{75}{100} = 0,75$ và $\\frac{1}{4} = 0,25$</p>
+                            <p>Ta có biểu thức:</p>
+                            <p>$\\quad A = 69,78 \\times 0,75 + 69,78 \\times 0,25 + 69,78 \\times 99$</p>
+                            <p>$\\quad A = 69,78 \\times (0,75 + 0,25 + 99)$</p>
+                            <p>$\\quad A = 69,78 \\times (1 + 99) = 69,78 \\times 100$</p>
+                            <p>$\\quad A = 6978$</p>
+                            
+                            <p class="font-bold text-teal-700 border-b pt-2 pb-1">Ý b) Tìm $x$:</p>
+                            <p>$\\quad 0,1 : 0,25 + 2,9 : 0,5 + 25,2 \\times x = 10$</p>
+                            <p>$\\quad (0,1 \\times 4) + (2,9 \\times 2) + 25,2 \\times x = 10$</p>
+                            <p>$\\quad 0,4 + 5,8 + 25,2 \\times x = 10$</p>
+                            <p>$\\quad 6,2 + 25,2 \\times x = 10$</p>
+                            <p>$\\quad 25,2 \\times x = 10 - 6,2$</p>
+                            <p>$\\quad 25,2 \\times x = 3,8$</p>
+                            <p>$\\quad x = 3,8 : 25,2 = \\frac{38}{252} = \\frac{19}{126}$</p>
+                        </div>
+                    `
+                }
+            ],
+            2: [ // DE 2
+                {
+                    id: 1,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Số $\\frac{7}{100}$ viết dưới dạng số thập phân là:",
+                    options: [
+                        { label: "A. $0,7$", isCorrect: false },
+                        { label: "B. $0,70$", isCorrect: false },
+                        { label: "C. $0,07$", isCorrect: true },
+                        { label: "D. $0,007$", isCorrect: false }
+                    ],
+                    explanation: "Chia $7$ cho $100$ ta được hàng phần trăm bằng $7$. Do đó số viết đúng là $0,07$."
+                },
+                {
+                    id: 2,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Số lớn nhất trong các số: $4,693$; $4,963$; $4,396$; $4,936$ là:",
+                    options: [
+                        { label: "A. $4,693$", isCorrect: false },
+                        { label: "B. $4,963$", isCorrect: true },
+                        { label: "C. $4,396$", isCorrect: false },
+                        { label: "D. $4,936$", isCorrect: false }
+                    ],
+                    explanation: "So sánh phần mười: hai số lớn nhất có hàng phần mười bằng $9$ là $4,963$ và $4,936$. Tiếp tục so sánh hàng phần trăm, ta thấy $6 > 3$. Vậy số lớn nhất là $4,963$."
+                },
+                {
+                    id: 3,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Số thích hợp điền vào chỗ chấm $6\\text{ giờ } 15\\text{ phút} = .......\\text{ giờ}$ là:",
+                    options: [
+                        { label: "A. $6,15$", isCorrect: false },
+                        { label: "B. $6,3$", isCorrect: false },
+                        { label: "C. $6,25$", isCorrect: true },
+                        { label: "D. $6,5$", isCorrect: false }
+                    ],
+                    explanation: "Đổi $15\\text{ phút} = 15 : 60 = 0,25\\text{ giờ}$. Vậy $6\\text{ giờ } 15\\text{ phút} = 6 + 0,25 = 6,25\\text{ giờ}$."
+                },
+                {
+                    id: 4,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Kết quả của phép tính $45,8 : 100$ là:",
+                    options: [
+                        { label: "A. $4,58$", isCorrect: false },
+                        { label: "B. $458$", isCorrect: false },
+                        { label: "C. $0,458$", isCorrect: true },
+                        { label: "D. $0,0458$", isCorrect: false }
+                    ],
+                    explanation: "Khi chia một số thập phân cho $100$, ta chỉ việc dịch chuyển dấu phẩy sang bên trái hai chữ số. Vậy $45,8 : 100 = 0,458$."
+                },
+                {
+                    id: 5,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Biểu đồ biểu thị $1800$ cây trồng trong vườn nhà bác Sơn gồm: Xoài $22\\%$, Cam $25\\%$, Na $38\\%$, Ổi $15\\%$. Số cây ổi trong vườn nhà bác Sơn là:",
+                    options: [
+                        { label: "A. $270\\text{ cây}$", isCorrect: true },
+                        { label: "B. $180\\text{ cây}$", isCorrect: false },
+                        { label: "C. $360\\text{ cây}$", isCorrect: false },
+                        { label: "D. $450\\text{ cây}$", isCorrect: false }
+                    ],
+                    explanation: "Số cây ổi bằng: $1800 \\times 15\\% = 1800 \\times 0,15 = 270$ cây."
+                },
+                {
+                    id: 6,
+                    type: "mcq",
+                    tag: "Trắc nghiệm",
+                    text: "Một người đi xe đạp đi được quãng đường $18\\text{ km}$ trong $1,5\\text{ giờ}$. Vận tốc của người đi xe đạp đó là:",
+                    options: [
+                        { label: "A. $12\\text{ km/giờ}$", isCorrect: true },
+                        { label: "B. $27\\text{ km/giờ}$", isCorrect: false },
+                        { label: "C. $15\\text{ km/giờ}$", isCorrect: false },
+                        { label: "D. $10\\text{ km/giờ}$", isCorrect: false }
+                    ],
+                    explanation: "Vận tốc người đi xe đạp: $v = S : t = 18 : 1,5 = 12\\text{ km/giờ}$."
+                },
+                {
+                    id: 7,
+                    type: "flashcard",
+                    tag: "Tự luận",
+                    text: "Đặt tính rồi tính phép tính sau:<br>a) $10,69 + 5,409$<br>b) $94,1 - 28,55$<br>c) $9,78 \\times 0,6$<br>d) $302,4 : 1,2$",
+                    frontText: "Hãy đặt nháp tính thật cẩn thận để rèn luyện kỹ năng đặt tính thẳng hàng nhé!",
+                    backContent: `
+                        <div class="text-left space-y-4 text-xs md:text-sm">
+                            <p class="font-bold text-amber-700 border-b pb-1">Giải pháp đặt tính chi tiết:</p>
+                            <div>
+                                <p class="font-semibold text-slate-700">a) $10,69 + 5,409$</p>
+                                <p class="pl-4 text-slate-500">Đặt thẳng hàng dấu phẩy: $10,690 + 5,409 = 16,099$.</p>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-700">b) $94,1 - 28,55$</p>
+                                <p class="pl-4 text-slate-500">Mượn 1 ở hàng tiếp theo: $94,10 - 28,55 = 65,55$.</p>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-700">c) $9,78 \\times 0,6$</p>
+                                <p class="pl-4 text-slate-500">Tính như nhân số tự nhiên rồi đếm có 3 chữ số sau dấu phẩy: $978 \\times 6 = 5868 \\Rightarrow 5,868$.</p>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-slate-700">d) $302,4 : 1,2$</p>
+                                <p class="pl-4 text-slate-500">Bỏ dấu phẩy ở cả hai số: $3024 : 12 = 252$.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    id: 8,
+                    type: "flashcard",
+                    tag: "Tự luận",
+                    text: "Tính bằng cách thuận tiện nhất:<br>a) $34,8 + 18,4 + 25,2 + 21,6$<br>b) $28,6 \\times 5,8 + 71,4 \\times 5,8$",
+                    frontText: "Vận dụng tính chất kết hợp và phân phối của phép nhân đối với phép cộng nhé!",
+                    backContent: `
+                        <div class="text-left space-y-4 text-xs md:text-sm">
+                            <p class="font-bold text-teal-700 border-b pb-1">Lời giải thuận tiện:</p>
+                            <div>
+                                <p class="font-semibold">a) Ghép cặp các số có tổng tròn chục:</p>
+                                <p>$\\quad (34,8 + 25,2) + (18,4 + 21,6)$</p>
+                                <p>$\\quad = 60 + 40 = 100$.</p>
+                            </div>
+                            <div>
+                                <p class="font-semibold">b) Đặt nhân tử chung $5,8$:</p>
+                                <p>$\\quad (28,6 + 71,4) \\times 5,8$</p>
+                                <p>$\\quad = 100 \\times 5,8 = 580$.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                {
+                    id: 9,
+                    type: "flashcard",
+                    tag: "Tự luận",
+                    text: "Một bể nước dạng hình hộp chữ nhật có kích thước đo ở trong lòng bể là chiều dài $5\\text{ m}$, chiều rộng $4\\text{ m}$, chiều cao $2\\text{ m}$. Hiện tại $60\\%$ thể tích của bể đang chứa nước. Hỏi:<br>a) Thể tích bể nước là bao nhiêu mét khối?<br>b) Trong bể đang chứa bao nhiêu lít nước?",
+                    frontText: "Lưu ý quy đổi đơn vị từ mét khối ($m^3$) sang lít ($l$)!",
+                    backContent: `
+                        <div class="text-left space-y-3 text-xs md:text-sm">
+                            <p class="font-bold text-emerald-700 border-b pb-1">Bài giải cụ thể:</p>
+                            <p><strong>a) Thể tích lòng bể là:</strong></p>
+                            <p>$\\quad V = 5 \\times 4 \\times 2 = 40\\text{ m}^3$</p>
+                            
+                            <p><strong>b) Thể tích nước hiện có trong bể là:</strong></p>
+                            <p>$\\quad 40 \\times 60\\% = 24\\text{ m}^3$</p>
+                            
+                            <p>Đổi đơn vị đo sang lít:</p>
+                            <p>Ta biết $1\\text{ dm}^3 = 1\\text{ lít}$</p>
+                            <p>$\\quad 24\\text{ m}^3 = 24000\\text{ dm}^3 = 24000\\text{ lít nước}$</p>
+                            <p class="font-semibold text-emerald-700">Đáp số: a) $40\\text{ m}^3$; b) $24000\\text{ lít}$</p>
+                        </div>
+                    `
+                },
+                {
+                    id: 10,
+                    type: "flashcard",
+                    tag: "Tự luận",
+                    text: "Một chiếc xe tải đi giao hàng từ nhà kho A qua các điểm giao hàng B, C và D rồi quay lại nhà kho A. Vận tốc của xe di chuyển là $45\\text{ km/h}$ và tại mỗi điểm dừng giao hàng xe nghỉ đúng $15\\text{ phút}$. Tính tổng thời gian cả đi và giao hàng của xe.<br>Biết sơ đồ quãng đường: A-B: $20\\text{km}$, B-C: $10\\text{km}$, C-D: $10\\text{km}$, D-A: $20\\text{km}$.",
+                    frontText: "Hãy lưu ý đếm kỹ có bao nhiêu điểm giao hàng xe đã dừng lại để giao nhé!",
+                    backContent: `
+                        <div class="text-left space-y-3 text-xs md:text-sm">
+                            <p class="font-bold text-orange-700 border-b pb-1">Bài giải chi tiết:</p>
+                            <p><strong>Tổng quãng đường xe tải di chuyển là:</strong></p>
+                            <p>$\\quad 20 + 10 + 10 + 20 = 60\\text{ km}$</p>
+                            
+                            <p><strong>Thời gian xe di chuyển thực tế trên đường:</strong></p>
+                            <p>$\\quad 60 : 45 = \\frac{4}{3}\\text{ giờ} = 1\\text{ giờ } 20\\text{ phút}$</p>
+                            
+                            <p><strong>Thời gian xe dừng để giao hàng:</strong></p>
+                            <p>Xe dừng tại 3 điểm giao hàng là B, C và D. (Xe xuất phát ở A và kết thúc ở A nên không tính dừng giao hàng tại A).</p>
+                            <p>$\\quad 3 \\times 15\\text{ phút} = 45\\text{ phút}$</p>
+                            
+                            <p><strong>Tổng thời gian cả đi và giao hàng là:</strong></p>
+                            <p>$\\quad 1\\text{ giờ } 20\\text{ phút} + 45\\text{ phút} = 2\\text{ giờ } 5\\text{ phút}$</p>
+                            <p class="font-semibold text-orange-700">Đáp số: $2\\text{ giờ } 5\\text{ phút}$</p>
+                        </div>
+                    `
+                }
+            ]
+        };
+
+        // Synthesize Sound Effects using Web Audio API (No files needed)
+        const SoundFX = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            playCorrect() {
+                this.init();
+                const now = this.ctx.currentTime;
+                
+                // Tone 1
+                const osc1 = this.ctx.createOscillator();
+                const gain1 = this.ctx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(523.25, now); // C5
+                osc1.frequency.exponentialRampToValueAtTime(880, now + 0.15); // A5
+                gain1.gain.setValueAtTime(0.15, now);
+                gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                
+                osc1.connect(gain1);
+                gain1.connect(this.ctx.destination);
+                osc1.start(now);
+                osc1.stop(now + 0.3);
+            },
+            playWrong() {
+                this.init();
+                const now = this.ctx.currentTime;
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.linearRampToValueAtTime(120, now + 0.25);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+        };
+
+        // Confetti Celebration Particle System
+        function triggerConfetti() {
+            const container = document.getElementById('confetti-container');
+            container.innerHTML = '';
+            const colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#ec4899', '#8b5cf6'];
+            
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'confetti';
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const size = Math.random() * 8 + 5;
+                const duration = Math.random() * 2 + 2;
+                const delay = Math.random() * 0.5;
+                
+                particle.style.left = left + '%';
+                particle.style.top = '-10px';
+                particle.style.backgroundColor = color;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.transform = `rotate(${Math.random() * 360}deg)`;
+                particle.style.setProperty('--d', duration + 's');
+                particle.style.animationDelay = delay + 's';
+                
+                container.appendChild(particle);
+            }
+            
+            // Auto clean up
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 4000);
+        }
+
+        // State Machine
+        let currentAdventure = 1;
+        let activeQuestions = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let answerChecked = false;
+
+        // Flashcard State
+        let isFlipped = false;
+
+        // Navigation Engine
+        function goToScreen(screenId) {
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-gameplay').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+
+            document.getElementById('screen-' + screenId).classList.remove('hidden');
+
+            if (screenId === 'start') {
+                document.getElementById('score-badge').classList.add('hidden');
+                document.getElementById('score-badge').classList.remove('flex');
+            } else {
+                document.getElementById('score-badge').classList.remove('hidden');
+                document.getElementById('score-badge').classList.add('flex');
+            }
+        }
+
+        // Start adventure
+        function startAdventure(advId) {
+            currentAdventure = advId;
+            activeQuestions = JSON.parse(JSON.stringify(QUESTION_DATABASE[advId])); // Deep copy
+            currentQuestionIdx = 0;
+            score = 0;
+            
+            // UI adjustment
+            document.getElementById('game-title-badge').innerText = `Đề ôn hè ${advId}`;
+            updateScoreBadge();
+            
+            goToScreen('gameplay');
+            loadQuestion(0);
+        }
+
+        function restartCurrentAdventure() {
+            startAdventure(currentAdventure);
+        }
+
+        function goNextAdventure() {
+            // Toggle
+            const nextAdv = currentAdventure === 1 ? 2 : 1;
+            startAdventure(nextAdv);
+        }
+
+        function updateScoreBadge() {
+            document.getElementById('score-text').innerText = `${score} / ${activeQuestions.length}`;
+        }
+
+        // Load specific question to panel
+        function loadQuestion(idx) {
+            isFlipped = false;
+            answerChecked = false;
+            const q = activeQuestions[idx];
+            
+            // Progress tracker rendering
+            document.getElementById('question-index-text').innerText = `Câu hỏi: ${idx + 1} / ${activeQuestions.length}`;
+            const percent = (idx / activeQuestions.length) * 100;
+            document.getElementById('progress-line').style.width = `${percent}%`;
+            document.getElementById('progress-mascot').style.left = `calc(${percent}% - 12px)`;
+
+            // Setup type tags
+            document.getElementById('question-type-tag').innerText = q.tag;
+            document.getElementById('question-text').innerHTML = q.text;
+
+            // Reset action buttons
+            document.getElementById('btn-submit-answer').classList.remove('hidden');
+            document.getElementById('btn-next-question').classList.add('hidden');
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            // Render interactive answers based on type
+            const zone = document.getElementById('interactive-zone');
+            zone.innerHTML = '';
+
+            if (q.type === 'mcq') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+                
+                q.options.forEach((opt, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'mcq-opt-btn bg-white hover:bg-slate-50 border-2 border-slate-200 active:scale-98 text-left p-4 rounded-xl font-medium transition-all flex items-center gap-3 cursor-pointer min-h-[55px]';
+                    btn.onclick = () => selectMcqOption(oIdx);
+                    btn.innerHTML = `
+                        <span class="w-6 h-6 shrink-0 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-slate-400 bg-slate-50 check-indicator">
+                            ${String.fromCharCode(65 + oIdx)}
+                        </span>
+                        <span class="text-slate-700">${opt.label}</span>
+                    `;
+                    grid.appendChild(btn);
+                });
+                zone.appendChild(grid);
+
+            } else if (q.type === 'dropdown_match') {
+                const list = document.createElement('div');
+                list.className = 'space-y-4 max-w-lg';
+                
+                q.questions.forEach((sub, sIdx) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-slate-50/70 border border-slate-100 rounded-xl gap-2';
+                    
+                    const textSpan = document.createElement('div');
+                    textSpan.className = 'font-bold text-slate-700';
+                    // Splitting question by ...... to replace with custom dropdown
+                    const parts = sub.subtext.split('......');
+                    textSpan.innerHTML = `
+                        <span>${parts[0]}</span>
+                        <select id="dd-compare-${sIdx}" class="dropdown-compare-select bg-white border-2 border-teal-300 rounded-lg py-1 px-3 font-black text-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-200 mx-2 cursor-pointer">
+                            <option value="">-- Dấu --</option>
+                            <option value=">">&gt;</option>
+                            <option value="<">&lt;</option>
+                            <option value="=">=</option>
+                        </select>
+                        <span>${parts[1] || ''}</span>
+                    `;
+                    
+                    row.appendChild(textSpan);
+                    list.appendChild(row);
+                });
+                zone.appendChild(list);
+
+            } else if (q.type === 'input') {
+                const inputWrapper = document.createElement('div');
+                inputWrapper.className = 'max-w-md';
+                
+                const label = document.createElement('label');
+                label.className = 'block text-xs font-black text-slate-400 uppercase tracking-widest mb-2';
+                label.innerText = 'Nhập đáp án của em:';
+                
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = 'input-fill-blank';
+                input.placeholder = 'Gõ câu trả lời vào đây...';
+                input.className = 'w-full px-4 py-3 border-2 border-slate-200 rounded-xl font-bold text-lg focus:border-amber-400 focus:outline-none focus:ring-4 focus:ring-amber-100 transition-all';
+                input.onkeydown = (e) => {
+                    if (e.key === 'Enter') checkCurrentAnswer();
+                };
+
+                inputWrapper.appendChild(label);
+                inputWrapper.appendChild(input);
+                zone.appendChild(inputWrapper);
+                
+                // Focus element
+                setTimeout(() => input.focus(), 100);
+
+            } else if (q.type === 'flashcard') {
+                // Flashcard Layout with beautiful CSS Flip effect
+                const container = document.createElement('div');
+                container.className = 'perspective-1000 w-full max-w-xl mx-auto my-4';
+                
+                const card = document.createElement('div');
+                card.id = 'flashcard-obj';
+                card.className = 'preserve-3d relative w-full min-h-[220px] transition-transform duration-500 ease-out shadow-lg rounded-2xl cursor-pointer border border-amber-200';
+                card.onclick = flipFlashcard;
+
+                // Front side
+                const front = document.createElement('div');
+                front.className = 'backface-hidden absolute inset-0 w-full h-full bg-gradient-to-br from-amber-50 to-amber-100/50 p-6 flex flex-col justify-between rounded-2xl';
+                front.innerHTML = `
+                    <div class="flex-grow flex flex-col justify-center items-center text-center">
+                        <span class="text-4xl mb-3">💡</span>
+                        <p class="font-semibold text-slate-700 text-sm md:text-base">${q.frontText}</p>
+                    </div>
+                    <div class="text-center">
+                        <span class="inline-block bg-amber-400 text-white font-bold text-xs px-4 py-1.5 rounded-full uppercase tracking-wider shadow-sm animate-pulse">
+                            Xem đáp án <i class="fa-solid fa-arrows-rotate ml-1"></i>
+                        </span>
+                    </div>
+                `;
+
+                // Back side
+                const back = document.createElement('div');
+                back.className = 'backface-hidden rotate-y-180 absolute inset-0 w-full h-full bg-white p-5 overflow-y-auto rounded-2xl border-2 border-teal-400';
+                back.innerHTML = q.backContent;
+
+                card.appendChild(front);
+                card.appendChild(back);
+                container.appendChild(card);
+                zone.appendChild(container);
+
+                // For flashcard, change the button to self-evaluation
+                const btnSubmit = document.getElementById('btn-submit-answer');
+                btnSubmit.classList.add('hidden'); // We will let them self score once flipped
+            }
+
+            // MathJax typesetting rerun to render new equations beautifully
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Selecting MCQ option
+        let selectedMcqIdx = null;
+        function selectMcqOption(optIdx) {
+            if (answerChecked) return; // Locked once verified
+
+            selectedMcqIdx = optIdx;
+            const buttons = document.querySelectorAll('.mcq-opt-btn');
+            
+            buttons.forEach((btn, idx) => {
+                const indicator = btn.querySelector('.check-indicator');
+                if (idx === optIdx) {
+                    btn.className = 'mcq-opt-btn bg-teal-50 border-2 border-teal-400 text-teal-800 text-left p-4 rounded-xl font-bold transition-all flex items-center gap-3 cursor-pointer min-h-[55px]';
+                    indicator.className = 'w-6 h-6 shrink-0 rounded-full border-2 border-teal-500 bg-teal-500 text-white flex items-center justify-center text-xs font-bold check-indicator';
+                } else {
+                    btn.className = 'mcq-opt-btn bg-white hover:bg-slate-50 border-2 border-slate-200 active:scale-98 text-left p-4 rounded-xl font-medium transition-all flex items-center gap-3 cursor-pointer min-h-[55px]';
+                    indicator.className = 'w-6 h-6 shrink-0 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-slate-400 bg-slate-50 check-indicator';
+                }
+            });
+        }
+
+        // Flip flashcard logic
+        function flipFlashcard() {
+            const card = document.getElementById('flashcard-obj');
+            if (!card) return;
+
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                card.classList.add('rotate-y-180');
+                showSelfEvaluationActions();
+            } else {
+                card.classList.remove('rotate-y-180');
+            }
+            
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Self score panel for Flashcards
+        function showSelfEvaluationActions() {
+            const zone = document.getElementById('interactive-zone');
+            
+            // Check if assessment controls already exist
+            if (document.getElementById('self-eval-box')) return;
+
+            const evalBox = document.createElement('div');
+            evalBox.id = 'self-eval-box';
+            evalBox.className = 'mt-5 bg-slate-50 rounded-2xl p-4 border border-slate-200 text-center animate-fade-in';
+            evalBox.innerHTML = `
+                <p class="font-bold text-slate-700 text-xs md:text-sm mb-3">Con hãy tự đối chiếu bài giải của mình và tự chấm điểm thật trung thực:</p>
+                <div class="flex items-center justify-center gap-4">
+                    <button onclick="evaluateFlashcard(true)" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-5 py-2.5 rounded-xl flex items-center gap-1.5 transition-all shadow-md text-sm cursor-pointer">
+                        <i class="fa-solid fa-circle-check"></i> Con làm đúng rồi!
+                    </button>
+                    <button onclick="evaluateFlashcard(false)" class="bg-amber-400 hover:bg-amber-500 text-white font-extrabold px-5 py-2.5 rounded-xl flex items-center gap-1.5 transition-all shadow-md text-sm cursor-pointer">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Con cần xem lại
+                    </button>
+                </div>
+            `;
+            zone.appendChild(evalBox);
+        }
+
+        function evaluateFlashcard(isCorrect) {
+            if (answerChecked) return;
+            answerChecked = true;
+
+            // Remove assessment buttons
+            const evalBox = document.getElementById('self-eval-box');
+            if (evalBox) evalBox.remove();
+
+            if (isCorrect) {
+                score++;
+                updateScoreBadge();
+                SoundFX.playCorrect();
+                triggerConfetti();
+                showFeedback(true, "Tuyệt vời!", "Con rất trung thực và có bài giải xuất sắc! Hãy tiếp tục phát huy tinh thần tự học này nhé.");
+            } else {
+                SoundFX.playWrong();
+                showFeedback(false, "Cố gắng lên nào!", "Không sao cả, sai sót là cơ hội để học tập tốt hơn. Con hãy đọc kỹ từng bước hướng dẫn giải ở mặt sau của thẻ nhé.");
+            }
+
+            // Show next button
+            document.getElementById('btn-submit-answer').classList.add('hidden');
+            document.getElementById('btn-next-question').classList.remove('hidden');
+        }
+
+        // Submitting check
+        function checkCurrentAnswer() {
+            if (answerChecked) return;
+            
+            const q = activeQuestions[currentQuestionIdx];
+            let isCorrect = false;
+
+            if (q.type === 'mcq') {
+                if (selectedMcqIdx === null) {
+                    showValidationAlert("Vui lòng lựa chọn một phương án đáp án nhé!");
+                    return;
+                }
+                
+                answerChecked = true;
+                const isOptCorrect = q.options[selectedMcqIdx].isCorrect;
+                
+                // Colorify chosen answers
+                const buttons = document.querySelectorAll('.mcq-opt-btn');
+                buttons.forEach((btn, idx) => {
+                    btn.classList.remove('hover:bg-slate-50');
+                    if (q.options[idx].isCorrect) {
+                        btn.className = 'mcq-opt-btn bg-emerald-50 border-2 border-emerald-400 text-emerald-800 text-left p-4 rounded-xl font-bold transition-all flex items-center gap-3 min-h-[55px]';
+                    } else if (idx === selectedMcqIdx) {
+                        btn.className = 'mcq-opt-btn bg-red-50 border-2 border-red-400 text-red-800 text-left p-4 rounded-xl font-bold transition-all flex items-center gap-3 min-h-[55px]';
+                    }
+                });
+
+                if (isOptCorrect) {
+                    isCorrect = true;
+                }
+                selectedMcqIdx = null;
+
+            } else if (q.type === 'dropdown_match') {
+                let allChosen = true;
+                let matchesCount = 0;
+
+                q.questions.forEach((sub, sIdx) => {
+                    const sel = document.getElementById(`dd-compare-${sIdx}`);
+                    if (!sel.value) {
+                        allChosen = false;
+                    }
+                    if (sel.value === sub.correct) {
+                        matchesCount++;
+                        sel.className = "dropdown-compare-select bg-emerald-50 border-2 border-emerald-400 rounded-lg py-1 px-3 font-black text-emerald-700 focus:outline-none mx-2";
+                    } else {
+                        sel.className = "dropdown-compare-select bg-red-50 border-2 border-red-400 rounded-lg py-1 px-3 font-black text-red-600 focus:outline-none mx-2";
+                    }
+                });
+
+                if (!allChosen) {
+                    showValidationAlert("Bé ơi, hãy điền đầy đủ các dấu so sánh vào các ô nhé!");
+                    return;
+                }
+
+                answerChecked = true;
+                if (matchesCount === q.questions.length) {
+                    isCorrect = true;
+                }
+
+            } else if (q.type === 'input') {
+                const inputEl = document.getElementById('input-fill-blank');
+                const rawVal = inputEl.value.trim().toLowerCase();
+
+                if (!rawVal) {
+                    showValidationAlert("Bé hãy gõ kết quả tính toán vào ô trống trước nhé!");
+                    return;
+                }
+
+                answerChecked = true;
+
+                // Flexible evaluator (Normalizing decimal signs: both 127.1 & 127,1 are acceptable)
+                // Normalize spaces, extra characters. Extra: stripping units like "m2", "cm3", "km"
+                const cleanInput = rawVal.replace(/\s+/g, '').replace(/,/g, '.').replace(/[a-z]/gi, '');
+                
+                isCorrect = q.correctAnswers.some(ans => {
+                    const cleanAns = ans.replace(/\s+/g, '').replace(/,/g, '.').replace(/[a-z]/gi, '');
+                    return cleanInput === cleanAns || parseFloat(cleanInput) === parseFloat(cleanAns);
+                });
+
+                if (isCorrect) {
+                    inputEl.className = 'w-full px-4 py-3 border-2 border-emerald-400 bg-emerald-50 rounded-xl font-bold text-emerald-800 text-lg focus:outline-none transition-all';
+                } else {
+                    inputEl.className = 'w-full px-4 py-3 border-2 border-red-400 bg-red-50 rounded-xl font-bold text-red-800 text-lg focus:outline-none transition-all';
+                }
+            }
+
+            // Standard Flow Corrective Feedback
+            if (isCorrect) {
+                score++;
+                updateScoreBadge();
+                SoundFX.playCorrect();
+                triggerConfetti();
+                showFeedback(true, "Chúc mừng bé! Đáp án chính xác!", q.explanation);
+            } else {
+                SoundFX.playWrong();
+                showFeedback(false, "Ối, chưa đúng rồi!", q.explanation);
+            }
+
+            document.getElementById('btn-submit-answer').classList.add('hidden');
+            document.getElementById('btn-next-question').classList.remove('hidden');
+        }
+
+        // Inline notification modal instead of window.alert
+        function showValidationAlert(msg) {
+            const popup = document.createElement('div');
+            popup.className = 'fixed top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-amber-50 border-2 border-amber-400 rounded-2xl p-5 shadow-2xl z-50 max-w-xs text-center animate-bounce';
+            popup.innerHTML = `
+                <span class="text-3xl">⚠️</span>
+                <p class="font-extrabold text-slate-800 text-sm mt-2">${msg}</p>
+                <button onclick="this.parentElement.remove()" class="mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">Đã hiểu</button>
+            `;
+            document.body.appendChild(popup);
+            setTimeout(() => { if (popup) popup.remove(); }, 3500);
+        }
+
+        // Show feedback explanation
+        function showFeedback(isCorrect, title, exp) {
+            const box = document.getElementById('feedback-box');
+            const fIcon = document.getElementById('feedback-icon');
+            const fTitle = document.getElementById('feedback-title');
+            const fExp = document.getElementById('feedback-explanation');
+
+            box.classList.remove('hidden');
+            if (isCorrect) {
+                box.className = "flex items-start gap-2.5 w-full md:w-3/4 text-sm rounded-xl p-3.5 bg-emerald-50 border border-emerald-100 text-emerald-800 animate-fade-in";
+                fIcon.innerText = "🎉";
+            } else {
+                box.className = "flex items-start gap-2.5 w-full md:w-3/4 text-sm rounded-xl p-3.5 bg-rose-50 border border-rose-100 text-rose-800 animate-fade-in";
+                fIcon.innerText = "💡";
+            }
+
+            fTitle.innerHTML = title;
+            fExp.innerHTML = exp;
+            
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Next Question Handler
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < activeQuestions.length) {
+                loadQuestion(currentQuestionIdx);
+            } else {
+                showResults();
+            }
+        }
+
+        // Show Result Screen
+        function showResults() {
+            goToScreen('result');
+            
+            // Render calculations
+            document.getElementById('result-score').innerText = `${score} / ${activeQuestions.length}`;
+            const pct = Math.round((score / activeQuestions.length) * 100);
+            document.getElementById('result-percentage').innerText = `Đúng ${pct}%`;
+
+            const headline = document.getElementById('result-headline');
+            const trophy = document.getElementById('result-trophy');
+            const msg = document.getElementById('result-message');
+            const sub = document.getElementById('result-sub');
+
+            if (pct >= 85) {
+                trophy.innerText = "🏆";
+                headline.innerText = "XUẤT SẮC QUÁ ĐI!";
+                sub.innerText = "Bạn đã chinh phục bài kiểm tra một cách hoàn hảo!";
+                msg.innerText = "Xuất sắc! Con thực sự là một thiên tài toán học lớp 5!";
+                triggerConfetti();
+                SoundFX.playCorrect();
+            } else if (pct >= 50) {
+                trophy.innerText = "⭐";
+                headline.innerText = "HOÀN THÀNH TỐT!";
+                sub.innerText = "Điểm số khá cao, con đã làm rất tích cực!";
+                msg.innerText = "Con làm tốt lắm! Hãy tiếp tục luyện tập để đạt điểm tuyệt đối nhé!";
+            } else {
+                trophy.innerText = "💪";
+                headline.innerText = "CỐ GẮNG LÊN CON NHÉ!";
+                sub.innerText = "Cơ hội rèn luyện tốt để lấp đầy những kiến thức chưa vững!";
+                msg.innerText = "Hãy xem lại lời giải chi tiết và làm lại đề này lần nữa để tiến bộ hơn nhé!";
+            }
+
+            // Handle next adventure button text
+            const nextBtn = document.getElementById('btn-next-adventure');
+            if (currentAdventure === 1) {
+                nextBtn.classList.remove('hidden');
+                nextBtn.innerHTML = `Chinh phục Đề 2 <i class="fa-solid fa-chess-knight ml-1.5"></i>`;
+            } else {
+                nextBtn.classList.remove('hidden');
+                nextBtn.innerHTML = `Chinh phục Đề 1 <i class="fa-solid fa-chess-knight ml-1.5"></i>`;
+            }
+        }
+
+
+        // SCRATCHPAD (CANVAS) LOGIC
+        const canvas = document.getElementById('scratchpad-canvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let brushColor = '#0f172a';
+        let brushSize = 5;
+
+        function toggleScratchpad() {
+            const container = document.getElementById('scratchpad-container');
+            container.classList.toggle('hidden');
+            if (!container.classList.contains('hidden')) {
+                resizeCanvas();
+            }
+        }
+
+        function resizeCanvas() {
+            // Adjust canvas inside container correctly on resize
+            const box = canvas.parentElement;
+            canvas.width = box.clientWidth;
+            canvas.height = box.clientHeight;
+            
+            // Re-establish drawing attributes
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = brushColor;
+            ctx.lineWidth = brushSize;
+        }
+
+        function clearScratchpad() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function setScratchColor(color) {
+            brushColor = color;
+            ctx.strokeStyle = color;
+            
+            // Update UI indicators
+            document.getElementById('color-red').className = `w-5 h-5 rounded-full bg-red-500 border border-white hover:scale-110 transition-all cursor-pointer ${color === '#ef4444' ? 'ring-2 ring-teal-500 ring-offset-1' : ''}`;
+            document.getElementById('color-blue').className = `w-5 h-5 rounded-full bg-blue-500 border border-white hover:scale-110 transition-all cursor-pointer ${color === '#3b82f6' ? 'ring-2 ring-teal-500 ring-offset-1' : ''}`;
+            document.getElementById('color-black').className = `w-5 h-5 rounded-full bg-slate-900 border border-white hover:scale-110 transition-all cursor-pointer ${color === '#0f172a' ? 'ring-2 ring-teal-500 ring-offset-1' : ''}`;
+        }
+
+        function setScratchSize(size) {
+            brushSize = size;
+            ctx.lineWidth = size;
+        }
+
+        // Drawing Event Listeners for both mouse and touch devices
+        function startDraw(e) {
+            isDrawing = true;
+            const pos = getPos(e);
+            lastX = pos.x;
+            lastY = pos.y;
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            e.preventDefault(); // Stop scrolling on touch devices
+            
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            
+            lastX = pos.x;
+            lastY = pos.y;
+        }
+
+        function stopDraw() {
+            isDrawing = false;
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            let clientX, clientY;
+            
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        // Make scratchpad draggable
+        function makeElementDraggable(elmnt, header) {
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            if (header) {
+                header.onmousedown = dragMouseDown;
+                header.ontouchstart = dragMouseDown;
+            } else {
+                elmnt.onmousedown = dragMouseDown;
+                elmnt.ontouchstart = dragMouseDown;
+            }
+
+            function dragMouseDown(e) {
+                e = e || window.event;
+                // Get mouse or touch position
+                const clientX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+                const clientY = e.clientY || (e.touches ? e.touches[0].clientY : 0);
+                
+                pos3 = clientX;
+                pos4 = clientY;
+                
+                document.onmouseup = closeDragElement;
+                document.onmousemove
